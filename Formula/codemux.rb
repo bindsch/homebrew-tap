@@ -1,7 +1,7 @@
 class Codemux < Formula
   desc "Unified CLI for AI coding agents"
   homepage "https://github.com/bindsch/codemux"
-  url "https://github.com/bindsch/codemux.git", tag: "v2.0.7", revision: "5be9a7e4caf2132573b8cf389534ff257a39df22"
+  url "https://github.com/bindsch/codemux.git", tag: "v2.0.8", revision: "de8ac298cf126117e3ce10e5b4305e6e3b3321c0"
   license "MIT"
 
   head "https://github.com/bindsch/codemux.git", branch: "main"
