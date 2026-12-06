@@ -1,7 +1,7 @@
 class Scode < Formula
   desc "Safe sandbox wrapper for AI coding harnesses"
   homepage "https://github.com/bindsch/scode"
-  url "https://github.com/bindsch/scode.git", tag: "v0.6.11", revision: "932401a92bec31a76aeb7f7a4be98ff9edabc454"
+  url "https://github.com/bindsch/scode.git", tag: "v0.7.0", revision: "ca3153f21e88506abc11360ffa1425eb189d6a38"
   license "MIT"
 
   head "https://github.com/bindsch/scode.git", branch: "main"
@@ -12,7 +12,7 @@ class Scode < Formula
 
   def install
     bin.install "scode"
-    (lib/"scode").install "lib/no-sandbox.js", "lib/strict-teardown.py"
+    (lib/"scode").install "lib/no-sandbox.js", "lib/strict-teardown.py", "lib/net-relay.py"
     pkgshare.install "LICENSE"
     (pkgshare/"examples").install Dir["examples/*.yaml"]
   end
@@ -28,6 +28,7 @@ class Scode < Formula
     end
     assert_path_exists lib/"scode/no-sandbox.js"
     assert_path_exists lib/"scode/strict-teardown.py"
+    assert_path_exists lib/"scode/net-relay.py"
     assert_path_exists pkgshare/"LICENSE"
     assert_path_exists pkgshare/"examples/sandbox.yaml"
     assert_path_exists pkgshare/"examples/sandbox-strict.yaml"
@@ -40,6 +41,7 @@ class Scode < Formula
     help = shell_output("#{bin}/scode --help")
     assert_match "--strict", help
     assert_match "--no-net", help
+    assert_match "--net-proxy-port", help
     assert_match "--trust", help
     assert_match "audit", help
 
@@ -48,6 +50,10 @@ class Scode < Formula
 
     # Strict + no-net dry-run
     system bin/"scode", "--dry-run", "--strict", "--no-net", "-C", testpath, "--", "true"
+
+    # One loopback port stays open only while the network is off
+    system bin/"scode", "--dry-run", "--no-net", "--net-proxy-port", "18080", "-C", testpath, "--", "true" if OS.mac?
+    refute_match "localhost:18080", shell_output("#{bin}/scode --dry-run --no-net -C #{testpath} -- true")
 
     # Audit subcommand parses denial patterns
     (testpath/"deny.log").write "deny(file-read-data) /tmp/brew-test-path\n"
