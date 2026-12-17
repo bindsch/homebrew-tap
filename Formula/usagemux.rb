@@ -6,6 +6,12 @@ class Usagemux < Formula
 
   head "https://github.com/bindsch/usagemux.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/bindsch/homebrew-tap/releases/download/usagemux-1.2.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ab590d97b2990bd38beb54c862af907c65e9f8dd3ee2cd36cce05823ea44277"
+  end
+
   depends_on "bun"
 
   def install
