@@ -1,7 +1,7 @@
 class Scode < Formula
   desc "Safe sandbox wrapper for AI coding harnesses"
   homepage "https://github.com/bindsch/scode"
-  url "https://github.com/bindsch/scode.git", tag: "v0.7.2", revision: "105c321c855c8f7ab908be7772cc1d36c3ff0e86"
+  url "https://github.com/bindsch/scode.git", tag: "v0.7.3", revision: "1bc8367b47b8404ef730f11d8b5dd2b5f140ccb1"
   license "MIT"
 
   head "https://github.com/bindsch/scode.git", branch: "main"
